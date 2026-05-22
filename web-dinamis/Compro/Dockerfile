@@ -1,0 +1,25 @@
+# 1. Builder
+FROM node:24-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+# 2. Runner
+FROM node:24-alpine AS runner
+
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+
+# postbuild sudah meng-copy public & .next/static ke standalone
+COPY --from=builder /app/.next/standalone ./
+
+EXPOSE 3000
+
+CMD ["node", "server.js"]
