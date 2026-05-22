@@ -21,9 +21,7 @@ services:
       retries: 5
 
   web-statis:
-    build:
-      context: ../../web-statis
-      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USERNAME:-zayaksara}/compro_nim:latest
     container_name: compro-statis
     restart: unless-stopped
     ports:
@@ -31,9 +29,6 @@ services:
 
   web-dinamis:
     image: ${DOCKERHUB_USERNAME:-zayaksara}/web-dinamis:latest
-    build:
-      context: .
-      dockerfile: Dockerfile
     container_name: compro-dinamis
     restart: unless-stopped
     depends_on:
